@@ -178,6 +178,16 @@ func (lomf *ListObjectsMispFormat) SetValueName(v any, num int) {
 	lomf.objects[num] = tmp
 }
 
+// SetValueComment устанавливает значение Comment
+func (lomf *ListObjectsMispFormat) SetValueComment(v any, num int) {
+	lomf.mutex.Lock()
+	defer lomf.mutex.Unlock()
+
+	tmp := lomf.getObjectMisp(num)
+	tmp.Comment = fmt.Sprint(v)
+	lomf.objects[num] = tmp
+}
+
 // SetValueDescription устанавливает значение Description
 func (lomf *ListObjectsMispFormat) SetValueDescription(v any, num int) {
 	lomf.mutex.Lock()

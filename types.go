@@ -287,15 +287,16 @@ type ListObjectsMispFormat struct {
 type ObjectsMispFormat struct {
 	Attribute       ListAttribute `json:"Attribute"`
 	ID              string        `json:"id"`
-	TemplateUUID    string        `json:"template_uuid"`
-	TemplateVersion string        `json:"template_version"`
+	Name            string        `json:"name"`
+	EventId         string        `json:"event_id"`
+	Comment         string        `json:"comment"`
 	FirstSeen       string        `json:"first_seen"`
 	Timestamp       string        `json:"timestamp"`
-	Name            string        `json:"name"`
 	Description     string        `json:"description"`
-	EventId         string        `json:"event_id"`
 	MetaCategory    string        `json:"meta-category"`
 	Distribution    string        `json:"distribution"`
+	TemplateUUID    string        `json:"template_uuid"`
+	TemplateVersion string        `json:"template_version"`
 }
 
 type ListAttribute []AttributeMispFormat
