@@ -9,15 +9,27 @@ import (
 
 // ListAttributeTmp временный список атрибутов
 type ListAttributeTmp struct {
-	attributes map[int][]AttributeMispFormat
+	attributes         map[int][]AttributeMispFormat
+	normalCategory     string
+	normalDistribution string
 	sync.Mutex
 }
 
+type ListAttributeOptions func(*ListAttributeTmp)
+
 // NewListAttributeTmp генерирует временный список атрибутов
-func NewListAttributeTmp() *ListAttributeTmp {
-	return &ListAttributeTmp{
-		attributes: map[int][]AttributeMispFormat{},
+func NewListAttributeTmp(opts ...ListAttributeOptions) *ListAttributeTmp {
+	attribite := &ListAttributeTmp{
+		attributes:         map[int][]AttributeMispFormat{},
+		normalCategory:     "Payload delivery",
+		normalDistribution: "0",
 	}
+
+	for _, opt := range opts {
+		opt(attribite)
+	}
+
+	return attribite
 }
 
 // AddAttribute добавляет атрибуты в список атрибутов
@@ -59,8 +71,8 @@ func (la *ListAttributeTmp) AddAttribute(branch string, value any, num int) {
 		}
 
 		tmp = append(tmp, AttributeMispFormat{
-			Category:       "Payload delivery",
-			Distribution:   "0",
+			Category:       la.normalCategory,
+			Distribution:   la.normalDistribution,
 			Value:          str,
 			Type:           t,
 			ObjectRelation: objr,
@@ -85,4 +97,19 @@ func (la *ListAttributeTmp) CleanAttribute() {
 
 func createNewAttributeMisp() []AttributeMispFormat {
 	return []AttributeMispFormat{}
+}
+
+// WithCategory параметр Category
+func WithCategory(v string) ListAttributeOptions {
+	return func(lat *ListAttributeTmp) {
+		lat.normalCategory = v
+	}
+}
+
+// WithDistribution параметр Distribution
+// уровень распределение, это значение отвечает за то кто сможет увидеть это событие после публикации
+func WithDistribution(v string) ListAttributeOptions {
+	return func(lat *ListAttributeTmp) {
+		lat.normalDistribution = v
+	}
 }
