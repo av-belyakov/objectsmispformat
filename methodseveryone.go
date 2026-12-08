@@ -71,10 +71,10 @@ func (la *ListAttributeTmp) AddAttribute(branch string, value any, num int) {
 		}
 
 		tmp = append(tmp, AttributeMispFormat{
+			Type:           t,
+			Value:          str,
 			Category:       la.normalCategory,
 			Distribution:   la.normalDistribution,
-			Value:          str,
-			Type:           t,
 			ObjectRelation: objr,
 		})
 	}
