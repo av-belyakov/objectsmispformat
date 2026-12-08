@@ -2,25 +2,46 @@ package objectsmispformat
 
 import (
 	"fmt"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
 )
 
-func NewListObjectsMispFormat() *ListObjectsMispFormat {
-	return &ListObjectsMispFormat{objects: map[int]ObjectsMispFormat{}}
+type ListObjectsMispFormat struct {
+	objects            map[int]ObjectsMispFormat
+	normalMetaCategory string
+	normalDistribution string
+	mutex              sync.Mutex
 }
 
-func NewObjectsMisp() *ObjectsMispFormat {
-	return &ObjectsMispFormat{
+type ListObjectsMispFormatOptions func(*ListObjectsMispFormat)
+
+func NewListObjectsMispFormat(opts ...ListObjectsMispFormatOptions) *ListObjectsMispFormat {
+	o := &ListObjectsMispFormat{
+		objects:            map[int]ObjectsMispFormat{},
+		normalMetaCategory: "file",
+		normalDistribution: "5",
+	}
+	for _, opt := range opts {
+		opt(o)
+	}
+
+	return o
+}
+
+func NewObjectsMisp(metaCategory, distribution string) *ObjectsMispFormat {
+	omf := &ObjectsMispFormat{
 		TemplateUUID:    uuid.NewString(),
 		TemplateVersion: "1",
 		FirstSeen:       fmt.Sprint(time.Now().UnixMicro()),
 		Timestamp:       fmt.Sprint(time.Now().Unix()),
-		MetaCategory:    "file",
-		Distribution:    "5",
+		MetaCategory:    metaCategory,
+		Distribution:    distribution,
 		Attribute:       []AttributeMispFormat{},
 	}
+
+	return omf
 }
 
 // GetCountList количество значений в списке
@@ -252,7 +273,7 @@ func (lomf *ListObjectsMispFormat) getObjectMisp(num int) ObjectsMispFormat {
 	if obj, ok := lomf.objects[num]; ok {
 		tmp = obj
 	} else {
-		tmp = *NewObjectsMisp()
+		tmp = *NewObjectsMisp(lomf.normalMetaCategory, lomf.normalDistribution)
 	}
 
 	return tmp
@@ -366,4 +387,19 @@ func (o *ObjectsMispFormat) GetListAttribute() ListAttribute {
 // SetListAttribute список атрибутов
 func (o *ObjectsMispFormat) SetListAttribute(v ListAttribute) {
 	o.Attribute = v
+}
+
+// WithMetaCategoryForObjects параметр MetaCategory
+func WithMetaCategoryForObjects(v string) ListObjectsMispFormatOptions {
+	return func(lat *ListObjectsMispFormat) {
+		lat.normalMetaCategory = v
+	}
+}
+
+// WithDistributionForObjects параметр Distribution
+// уровень распределение, это значение отвечает за то кто сможет увидеть это событие после публикации
+func WithDistributionForObjects(v string) ListObjectsMispFormatOptions {
+	return func(lat *ListObjectsMispFormat) {
+		lat.normalDistribution = v
+	}
 }

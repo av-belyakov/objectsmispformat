@@ -11,7 +11,7 @@ import (
 func TestObjects(t *testing.T) {
 	ouuid := uuid.NewString()
 
-	mainObjectsMisp := objectsmispformat.NewObjectsMisp()
+	mainObjectsMisp := objectsmispformat.NewObjectsMisp("file", "1")
 	mainObjectsMisp.ID = ouuid
 	mainObjectsMisp.TemplateUUID = "r621-dw"
 	mainObjectsMisp.TemplateVersion = "template_version"
@@ -21,7 +21,7 @@ func TestObjects(t *testing.T) {
 	mainObjectsMisp.MetaCategory = "my-meta-category"
 	mainObjectsMisp.Distribution = "any distribution"
 
-	incomingObjectsMisp := objectsmispformat.NewObjectsMisp()
+	incomingObjectsMisp := objectsmispformat.NewObjectsMisp("file", "1")
 	incomingObjectsMisp.ID = ouuid
 	incomingObjectsMisp.TemplateUUID = "72r4-dw"
 	incomingObjectsMisp.TemplateVersion = "template version 11.2"

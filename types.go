@@ -276,14 +276,9 @@ type OrganisationSettingsMispFormat struct {
 	Name string `json:"name"`
 }
 
-// ListObjectsMispFormat формат сообщения типа 'Objects' (нет в спецификации API)
+// ObjectsMispFormat формат сообщения типа 'Objects' (нет в спецификации API)
 // формируется на основе содержимого поля observables получаемого от TheHive
 // которое дополнительно содержит поле attachment
-type ListObjectsMispFormat struct {
-	mutex   sync.Mutex
-	objects map[int]ObjectsMispFormat
-}
-
 type ObjectsMispFormat struct {
 	Attribute       ListAttribute `json:"Attribute"`
 	ID              string        `json:"id"`

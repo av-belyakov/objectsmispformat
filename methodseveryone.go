@@ -99,16 +99,16 @@ func createNewAttributeMisp() []AttributeMispFormat {
 	return []AttributeMispFormat{}
 }
 
-// WithCategory параметр Category
-func WithCategory(v string) ListAttributeOptions {
+// WithCategoryForAttribute параметр Category
+func WithCategoryForAttribute(v string) ListAttributeOptions {
 	return func(lat *ListAttributeTmp) {
 		lat.normalCategory = v
 	}
 }
 
-// WithDistribution параметр Distribution
+// WithDistributionForAttribute параметр Distribution
 // уровень распределение, это значение отвечает за то кто сможет увидеть это событие после публикации
-func WithDistribution(v string) ListAttributeOptions {
+func WithDistributionForAttribute(v string) ListAttributeOptions {
 	return func(lat *ListAttributeTmp) {
 		lat.normalDistribution = v
 	}

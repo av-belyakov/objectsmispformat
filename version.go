@@ -1,5 +1,5 @@
 package objectsmispformat
 
 func GetVersion() string {
-	return "0.3.7"
+	return "0.3.8"
 }
